@@ -1,0 +1,10 @@
+services:
+  php:
+    container_name: php-tdd
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - .:/app
+    working_dir: /app
+    tty: true

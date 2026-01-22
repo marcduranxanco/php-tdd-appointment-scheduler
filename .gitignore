@@ -1,0 +1,19 @@
+# Dependencias
+/vendor/
+
+# Composer
+composer.lock
+
+# PHPUnit
+.phpunit.cache
+.phpunit.result.cache
+
+# Docker
+*.log
+
+# IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store
