@@ -36,4 +36,24 @@ final class CreateBookingTest extends TestCase
         $this->assertCount(1, $inMemoryRepository->all());
         $this->assertSame($booking->id(), $inMemoryRepository->all()[0]->id());
     }
+
+    public function test_it_rejects_booking_when_end_is_not_after_start(): void
+    {
+        // Arrange: an in-memory repository (fake) and the domain service
+        $inMemoryRepository = new InMemoryBookingRepository();
+        $service = new BookingService($inMemoryRepository);
+
+        $resource = 'Sala A';
+        $customer = 'Marc';
+        $start = new \DateTimeImmutable('2026-01-22 10:00:00');
+        $end   = new \DateTimeImmutable('2026-01-22 10:00:00');
+
+        // Asserts
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('End time must be after start time');
+
+        // Act: trying to book
+        $booking = $service->reserve($resource, $customer, $start, $end);
+
+    }
 }
