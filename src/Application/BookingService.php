@@ -42,13 +42,9 @@ final class BookingService
 
     private function isResourceAllocated(string $resource, \DateTimeImmutable $start, \DateTimeImmutable $end): bool
     {
-        $bookings = $this->bookingRepository->all();
+        $bookings = $this->bookingRepository->findByResource($resource);
 
         foreach($bookings as $booking){
-            if($booking->resource() !== $resource){
-                continue;
-            }
-
             if($start < $booking->end() && $end > $booking->start()){
                 return true;
             }
