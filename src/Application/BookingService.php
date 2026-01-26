@@ -24,6 +24,10 @@ final class BookingService
             throw new \InvalidArgumentException('End time must be after start time');
         };
 
+        if($this->isResourceAllocated($resource, $start, $end)){
+            throw new \InvalidArgumentException('Overlapping booking for resource: ' . $resource);
+        };
+
         $booking = new Booking($id, $resource, $customer, $start, $end);
 
         $this->bookingRepository->save($booking);
@@ -34,6 +38,23 @@ final class BookingService
     private function areDatesValid(\DateTimeImmutable $start, \DateTimeImmutable $end): bool
     {
         return $start < $end;
+    }
+
+    private function isResourceAllocated(string $resource, \DateTimeImmutable $start, \DateTimeImmutable $end): bool
+    {
+        $bookings = $this->bookingRepository->all();
+
+        foreach($bookings as $booking){
+            if($booking->resource() !== $resource){
+                continue;
+            }
+
+            if($start < $booking->end() && $end > $booking->start()){
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }
