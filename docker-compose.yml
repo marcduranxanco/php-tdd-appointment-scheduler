@@ -8,3 +8,10 @@ services:
       - .:/app
     working_dir: /app
     tty: true
+    environment:
+      XDEBUG_MODE: debug
+      XDEBUG_CONFIG: client_host=host.docker.internal client_port=9003 idekey=PHPSTORM
+      PHP_IDE_CONFIG: serverName=docker-php
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
