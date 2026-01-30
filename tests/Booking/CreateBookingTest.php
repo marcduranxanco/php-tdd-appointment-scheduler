@@ -105,4 +105,27 @@ final class CreateBookingTest extends TestCase
 
         $booking2 = $service->reserve($resource, $customer, $start, $end);
     }
+
+    public function test_it_allows_overlapping_bookings_for_different_resources(): void
+    {
+        // Arrange: an in-memory repository (fake) and the domain service
+        $inMemoryRepository = new InMemoryBookingRepository();
+        $service = new BookingService($inMemoryRepository);
+
+        // Booking 1
+        $customer = 'Marc Sala A 10:00h';
+        $start = new \DateTimeImmutable('2026-01-22 10:00:00');
+        $end   = new \DateTimeImmutable('2026-01-22 11:00:00');
+        $resource = 'Sala A';
+        $booking1 = $service->reserve($resource, $customer, $start, $end);
+
+        // Booking 2
+        $customer = 'Marc Sala B 10:00h';
+        $start = new \DateTimeImmutable('2026-01-22 10:00:00');
+        $end   = new \DateTimeImmutable('2026-01-22 11:00:00');
+        $resource = 'Sala B';
+        $booking2 = $service->reserve($resource, $customer, $start, $end);
+
+        $this->assertCount(2, $inMemoryRepository->all());
+    }
 }
